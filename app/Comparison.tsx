@@ -1,20 +1,20 @@
 import { useState } from "react";
 import {
-  Package,
+  Cog,
   ChevronDown,
   ChartNoAxesColumn,
   Table2,
   TrendingDown,
 } from "lucide-react";
 const offers = [
-  { city: "Shenzhen", unit: 0.46, fee: 160, days: 20 },
-  { city: "Ningbo", unit: 0.54, fee: 0, days: 16 },
-  { city: "Dongguan", unit: 0.39, fee: 530, days: 24 },
+  { city: "Shenzhen", unit: 9.2, fee: 3200, days: 20 },
+  { city: "Ningbo", unit: 10.8, fee: 0, days: 16 },
+  { city: "Dongguan", unit: 7.8, fee: 10600, days: 24 },
 ];
 const euros = (n: number) =>
   n.toLocaleString("fi-FI", { maximumFractionDigits: 2 }) + " €";
 export function Comparison() {
-  const [count, setCount] = useState(5000);
+  const [count, setCount] = useState(10000);
   const [table, setTable] = useState(false);
   const totals = offers.map((o) => o.unit * count + o.fee);
   const high = Math.max(...totals),
@@ -28,10 +28,10 @@ export function Comparison() {
       <div className="panelbody">
         <div className="item">
           <div className="box">
-            <Package />
+            <Cog />
           </div>
           <div>
-            Postituslaatikko<sub>Oma logo · 30 × 20 × 10 cm</sub>
+            CNC-koneistettu osa<sub>Alumiini 6061-T6 · Anodisoitu</sub>
           </div>
           <div className="choose">
             <select

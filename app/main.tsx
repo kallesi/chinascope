@@ -197,7 +197,7 @@ function Request() {
                   )
                 }
                 maxLength={380}
-                placeholder="Esim. ruskea postituslaatikko omalla logolla, 30 × 20 × 10 cm"
+                placeholder="Esim. anodisoitu CNC-koneistettu alumiiniosa, 6061-T6"
               />
             </label>
             <label>
