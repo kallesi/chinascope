@@ -2,7 +2,7 @@
 <html lang="fi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hankinta | Valmistajahaku Kiinasta suomalaisille yrityksille</title>
+<title>ChinaScope | Valmistajahaku Kiinasta suomalaisille yrityksille</title>
 <meta name="description" content="Kerro hankintatarpeesi suomeksi. Kalle Sipilä etsii valmistajaehdokkaita Kiinasta, hoitaa viestinnän kiinaksi ja vertailee tarjoukset. Pyydä maksuton alkuarvio.">
 <link rel="icon" href="logo.svg">
 <style>
@@ -61,8 +61,10 @@ details:first-child{padding-top:0}
 footer{font-size:15px;border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
 @media(max-width:900px){nav{display:none}.actions{gap:15px}.hero img{width:106%}.hero h1{font-size:5.9vw}.btn{font-size:15px;padding:15px}.split{grid-template-columns:42% 52%}}
 @media(max-width:700px){header{padding:17px 0;gap:6px}.logo{font-size:22px;gap:5px}.logo img{width:30px}header .btn{font-size:13px;padding:12px;gap:7px}.hero,.steps,.split{display:block}.hero{padding:42px 0 22px}.hero h1{font-size:clamp(42px,11vw,68px);margin:18px 0}.hero p{margin:0 0 22px}.hero img{width:108%;margin:16px -4% 0}.actions a:not(.btn){font-size:14px}.tag{font-size:11px}.actions{gap:14px}.btn{gap:10px}section{padding:44px 0}article{margin-top:24px}.steps{margin-top:28px}.split>div+div,form{margin-top:30px}footer{gap:10px}.split h2{margin-bottom:26px}}
+
+@media(max-width:365px){.logo{font-size:19px}.logo img{width:24px}header .btn{font-size:12px;padding:10px 8px}}
 </style>
-<header class="wrap"><a class="logo" href="#"><img src="logo.svg" width="39" alt="">Hankinta</a><nav><a href="#palvelu">Näin se toimii</a><a href="#kalle">Kuka auttaa?</a><a href="#ukk">Usein kysyttyä</a></nav><a class="btn" href="#arvio">Pyydä arvio</a></header>
+<header class="wrap"><a class="logo" href="#"><img src="logo.svg" width="39" alt="">ChinaScope</a><nav><a href="#palvelu">Näin se toimii</a><a href="#kalle">Kuka auttaa?</a><a href="#ukk">Usein kysyttyä</a></nav><a class="btn" href="#arvio">Pyydä arvio</a></header>
 <main>
 <div class="hero wrap">
 <div><div class="tag">Suomesta Kiinaan</div>
@@ -93,7 +95,7 @@ footer{font-size:15px;border-top:1px solid var(--line);border-bottom:0;flex-wrap
 <details><summary>Voinko saada apua vain viestintään?</summary><p>Kyllä. Kerro, mistä asiasta tarvitset apua. Voin esimerkiksi tarkentaa kiinankielisen tarjouksen ehtoja valmistajan kanssa.</p></details>
 <details><summary>Kuka vastaa tilauksesta ja maahantuonnista?</summary><p>Teet kaupan suoraan toimittajan kanssa. Ostajana vastaat toimittajan valinnasta, laadun varmistamisesta, maahantuonnista ja tuotteeseen soveltuvista vaatimuksista. Valmistajahaku ei sisällä tehdastarkastusta eikä takaa tarjousten määrää.</p></details>
 </div></section></main>
-<footer class="wrap"><b>Hankinta · Kalle Sipilä</b><a href="mailto:kalle.t.sipila@outlook.com">kalle.t.sipila@outlook.com</a></footer>
+<footer class="wrap"><b>ChinaScope · Kalle Sipilä</b><a href="mailto:kalle.t.sipila@outlook.com">kalle.t.sipila@outlook.com</a></footer>
 <script>
 const el=id=>document.getElementById(id);
 const address='kalle.t.sipila@outlook.com';
@@ -108,7 +110,7 @@ el('request').addEventListener('submit',async e=>{
  catch{el('draft').select();el('notice').textContent='Kopioi teksti alta ja lähetä osoitteeseen '+address+'.'}
  }else{
  el('notice').textContent='Jos sähköposti ei avaudu, kopioi pyyntö alta ja lähetä osoitteeseen '+address+'.';
- location.href='mailto:'+address+'?subject=Hankinta%20%E2%80%93%20arviopyynt%C3%B6&body='+encodeURIComponent(body);
+ location.href='mailto:'+address+'?subject=ChinaScope%20%E2%80%93%20arviopyynt%C3%B6&body='+encodeURIComponent(body);
  }
 });
 </script></html>
