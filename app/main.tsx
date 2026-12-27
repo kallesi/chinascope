@@ -1,5 +1,6 @@
-import { t, english } from "./locale";
-import { ProductView } from "./Products";
+import { t, english, locale } from "./locale";
+import { Negotiation } from "./Negotiation";
+import { ProductView, products } from "./Products";
 import { Comparison } from "./Comparison";
 import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,9 +10,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Factory,
-  FileChartColumn,
-  Languages,
+  ShieldCheck,
   Mail,
   Menu,
   Plus,
@@ -21,6 +20,7 @@ import {
 import "@fontsource-variable/geist";
 import "./style.css";
 import "./industrial.css";
+import "./landing.css";
 const email = "kalle.t.sipila@outlook.com";
 function Brand() {
   return (
@@ -77,7 +77,7 @@ function Header() {
           </a>
         </div>
         <a className="button dark" href="#arvio">
-          {t("Ota yhteyttä", "Contact us")} <ArrowUpRight />
+          {t("Pyydä arvio", "Get started")} <ArrowUpRight />
         </a>
         <button
           className="toggle"
@@ -153,38 +153,24 @@ function AssessmentLink() {
     </a>
   );
 }
-const services = [
-  [
-    Factory,
-    t("Valmistajahaku", "Supplier search"),
-    t(
-      "Kartoitamme valmistajat kiinankielisistä lähteistä ja selvitämme tuotantokyvyn, vähimmäiserät ja näytekäytännöt.",
-      "We search Chinese-language sources for manufacturers and check production capacity, minimum orders and sample terms.",
-    ),
-  ],
-  [
-    Languages,
-    t("Neuvottelut kiinaksi", "Negotiation in Chinese"),
-    t(
-      "Kiinalainen tiimimme keskustelee tehtaiden kanssa ja neuvottelee hinnoista, maksuehdoista ja toimitusajoista.",
-      "Our Chinese team speaks directly with factories to negotiate prices, payment terms and lead times.",
-    ),
-  ],
-  [
-    FileChartColumn,
-    t("Tarjousten analyysi", "Quote analysis"),
-    t(
-      "Erittelemme yksikköhinnat, aloitusmaksut ja toimitusehdot. Näet, miten eräkoko vaikuttaa kokonaiskustannuksiin.",
-      "We break down unit prices, setup fees and delivery terms so you can see how order size affects your total cost.",
-    ),
-  ],
-] as const;
-function Request() {
+type Brief = { part: string; quantity: string };
+function Request({ sample }: { sample: Brief | null }) {
+  const [itemText, setItem] = useState("");
+  const [quantity, setQuantity] = useState("");
   const [body, setBody] = useState(""),
     [status, setStatus] = useState("");
   const draft = useRef<HTMLTextAreaElement>(null);
   function prepare(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!itemText.trim()) {
+      const field = e.currentTarget.querySelector("textarea")!;
+      field.setCustomValidity(
+        t("Kuvaile tuotetta.", "Please describe the product."),
+      );
+      field.reportValidity();
+      field.setCustomValidity("");
+      return;
+    }
     const values = new FormData(e.currentTarget);
     const [item, qty, place] = ["product", "amount", "delivery"].map((k) =>
       (values.get(k)?.toString() ?? "").trim(),
@@ -200,10 +186,32 @@ function Request() {
       t("Tuote: ", "Product: ") + item,
       t("Määrä: ", "Quantity: ") + qty,
       place && t("Toimitus: ", "Delivery: ") + place,
+      values.has("freight")
+        ? t(
+            "Tarvitsemme apua yhteydenpidossa huolitsijamme kanssa.",
+            "Please include coordination with our freight forwarder in the proposal.",
+          )
+        : "",
     ]
       .join("\n")
       .trim();
     setBody(text);
+  }
+  function useSample() {
+    if (!sample) return;
+    if (itemText || quantity) {
+      if (
+        !window.confirm(
+          t(
+            "Korvataanko tuote ja määrä esimerkin tiedoilla?",
+            "Replace the product and quantity with the example values?",
+          ),
+        )
+      )
+        return;
+    }
+    setItem(sample.part);
+    setQuantity(sample.quantity);
   }
   async function copy() {
     try {
@@ -232,8 +240,33 @@ function Request() {
           <h2>{t("Mitä haluat hankkia?", "What do you need to source?")}</h2>
           <p>
             {t(
-              "Kuvaile tuotetta lyhyesti. Saat tiimiltämme sähköpostitse etenemisehdotuksen ja hinnan.",
-              "Briefly describe your product. Our team will email you a proposed approach and a quote for our work.",
+              "Kerro tuote ja arvioitu määrä. Saat sähköpostitse maksuttoman alkuarvion.",
+              "Share your product and approximate quantity. We’ll email you a free assessment covering these points.",
+            )}
+          </p>
+          <ul className="promise">
+            {[
+              t(
+                "Mitä tietoja valmistajat tarvitsevat?",
+                "What manufacturers need to quote",
+              ),
+              t(
+                "Miten etenisimme haussa ja neuvotteluissa?",
+                "How we’d approach sourcing and negotiation",
+              ),
+              t("Mitä työmme maksaisi?", "A written price for our work"),
+            ].map((x) => (
+              <li key={x}>
+                <Check />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <p className="assure">
+            <ShieldCheck />
+            {t(
+              "Maksullinen työ alkaa vasta hyväksynnälläsi.",
+              "Paid work starts only with your approval.",
             )}
           </p>
           <a className="contact" href={"mailto:" + email}>
@@ -242,19 +275,20 @@ function Request() {
           </a>
         </div>
         <form onSubmit={prepare}>
+          {sample && !body && (
+            <button type="button" className="template" onClick={useSample}>
+              {t("Käytä pohjana", "Start with")} · {sample.part.split(",")[0]} ·{" "}
+              {sample.quantity} <ArrowRight />
+            </button>
+          )}
           <div hidden={!!body}>
             <label>
               {t("Tuote ja vaatimukset", "Product and specifications")}
               <textarea
                 name="product"
+                value={itemText}
                 required
-                onChange={(e) =>
-                  e.target.setCustomValidity(
-                    e.target.value.trim()
-                      ? ""
-                      : t("Kuvaile tuotetta.", "Please describe the product."),
-                  )
-                }
+                onChange={(e) => setItem(e.target.value)}
                 maxLength={380}
                 placeholder={t(
                   "Esim. anodisoitu CNC-koneistettu alumiiniosa, 6061-T6",
@@ -266,6 +300,8 @@ function Request() {
               {t("Arvioitu tilausmäärä", "Estimated order quantity")}
               <input
                 name="amount"
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
                 required
                 pattern=".*\S.*"
                 maxLength={60}
@@ -289,6 +325,13 @@ function Request() {
                   "e.g. Tampere in September",
                 )}
               />
+            </label>
+            <label className="freight">
+              <input type="checkbox" name="freight" />
+              {t(
+                "Haluan apua yhteydenpitoon huolitsijamme kanssa",
+                "Include coordination with our freight forwarder",
+              )}
             </label>
             <button className="button">
               {t("Esikatsele pyyntöä", "Preview request")} <ArrowRight />
@@ -358,6 +401,18 @@ function Request() {
 }
 function App() {
   const [index, onSelect] = useState(0);
+  const [count, setCount] = useState(10000);
+  const [sample, setSample] = useState<Brief | null>(null);
+  const selected = products[index];
+  const totals = selected.offers.map((o) => Math.round(o.unit * count) + o.fee);
+  const spread = Math.max(...totals) - Math.min(...totals);
+  function prepareSample() {
+    setSample({
+      part:
+        selected.name + ", " + selected.material + " (" + selected.grade + ")",
+      quantity: count.toLocaleString(locale) + t(" kpl", " units"),
+    });
+  }
   return (
     <>
       <Header />
@@ -373,20 +428,20 @@ function App() {
                 )}
               </div>
               <h1>
-                {t("Hanki Kiinasta", "Source from China")}
+                {t("Mitä osasi", "What should")}
                 <br />
-                <span>{t("paremmin ehdoin.", "on better terms.")}</span>
+                <span>{t("pitäisi maksaa?", "your part cost?")}</span>
               </h1>
               <p>
                 {t(
-                  "Kiinalainen tiimimme etsii valmistajat ja neuvottelee hinnat puolestasi. Saat tarjoukset suomeksi ja näet, mistä hintaerot syntyvät.",
-                  "Our Chinese team finds manufacturers and negotiates directly with factories. Compare quotes in English and see exactly what drives the price difference.",
+                  "Etsimme valmistajat Kiinasta ja neuvottelemme suoraan tehtaiden kanssa. Saat hinnat, toimitusajat ja maksuehdot rinnakkain suomeksi.",
+                  "Our Chinese team finds manufacturers and negotiates directly with factories. See prices, lead times and payment terms side by side in English.",
                 )}
               </p>
               <div className="actions">
                 <AssessmentLink />
                 <a className="button outline" href="#vertailu">
-                  <ChartNoAxesColumn /> {t("Vertaa hintoja", "Compare quotes")}
+                  <ChartNoAxesColumn /> {t("Katso vertailu", "See an example")}
                 </a>
               </div>
               <div className="hint">
@@ -396,30 +451,23 @@ function App() {
                 {t("Palvelu suomeksi", "Support in English")}
               </div>
             </div>
-            <ProductView index={index} onSelect={onSelect} />
+            <ProductView
+              index={index}
+              onSelect={onSelect}
+              count={count}
+              spread={spread}
+            />
           </div>
         </div>
-        <Comparison index={index} onSelect={onSelect} />
-        <section className="wrap ruled" id="palvelut">
-          <small>{t("Palvelut", "Services")}</small>
-          <h2>
-            {t(
-              "Valmistajahausta tarjousvertailuun",
-              "From supplier search to quote comparison",
-            )}
-          </h2>
-          <div className="cards">
-            {services.map(([Icon, title, desc]) => (
-              <article key={title}>
-                <div className="icon">
-                  <Icon />
-                </div>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Comparison
+          index={index}
+          onSelect={onSelect}
+          count={count}
+          setCount={setCount}
+          totals={totals}
+          prepareSample={prepareSample}
+        />
+        <Negotiation />
         <section className="wrap split" id="prosessi">
           <div>
             <small>{t("Näin se toimii", "How it works")}</small>
@@ -474,8 +522,8 @@ function App() {
             </p>
             <p>
               {t(
-                "Saat suomeksi yhteenvedon siitä, mitä sovittiin ja mitkä kysymykset ovat vielä auki.",
-                "You get a summary in English of what was agreed and what still needs clarification.",
+                "Saat sovitut ehdot suomeksi. Voimme myös välittää tehtaan pakkaustiedot ja noutoajat huolitsijallesi.",
+                "We summarise the agreed terms in English. We can also coordinate packing details and pickup dates with your freight forwarder.",
               )}
             </p>
             <a className="contact" href="#arvio">
@@ -485,10 +533,25 @@ function App() {
           </div>
           <Globe />
         </section>
-        <Request />
+        <Request sample={sample} />
         <section className="wrap split" id="ukk">
           <h2>{t("Usein kysyttyä", "FAQ")}</h2>
           <div className="faq">
+            <details>
+              <summary>
+                {t(
+                  "Voitteko auttaa huolitsijan kanssa?",
+                  "Can you coordinate with our freight forwarder?",
+                )}
+                <Plus />
+              </summary>
+              <p>
+                {t(
+                  "Kyllä, sovittaessa selvitämme tehtaalta noutoajat ja pakkaustiedot huolitsijaasi varten. Huolitsija hinnoittelee kuljetuksen erikseen. Sovit kuljetuksesta suoraan huolitsijan kanssa.",
+                  "Yes. We can confirm pickup dates and packing details with the factory and share them with your freight forwarder. The forwarder quotes separately and you book transport directly with them.",
+                )}
+              </p>
+            </details>
             <details>
               <summary>
                 {t("Mitä palvelu maksaa?", "How much does the service cost?")}
@@ -549,6 +612,18 @@ function App() {
           </div>
         </section>
       </main>
+      <div className="final">
+        <div className="wrap">
+          <h2>{t("Onko sinulla jo tarjous?", "Already have a quote?")}</h2>
+          <p>
+            {t(
+              "Kerro, mikä ehdoissa mietityttää. Voit jättää hinnat ja toimittajan nimen pois.",
+              "Tell us which terms you’d like to clarify. You can leave out prices and supplier names.",
+            )}
+          </p>
+          <AssessmentLink />
+        </div>
+      </div>
       <footer className="wrap bar ruled">
         <Brand />
         <a href={"mailto:" + email}>{email}</a>

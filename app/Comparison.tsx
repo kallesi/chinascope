@@ -2,6 +2,7 @@ import { english, t, locale } from "./locale";
 import { useState } from "react";
 import {
   Check,
+  ArrowRight,
   ChevronDown,
   ChartNoAxesColumn,
   Table2,
@@ -15,11 +16,23 @@ const euros = (n: number) =>
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });
-export function Comparison({ index, onSelect }: Selection) {
+export function Comparison({
+  index,
+  onSelect,
+  count,
+  setCount,
+  totals,
+  prepareSample,
+}: Selection & {
+  count: number;
+  setCount: (n: number) => void;
+  totals: number[];
+  prepareSample: () => void;
+}) {
   const { offers, name, material } = products[index];
-  const [count, setCount] = useState(10000);
+
   const [table, setTable] = useState(false);
-  const totals = offers.map((o) => o.unit * count + o.fee);
+
   const high = Math.max(...totals),
     low = Math.min(...totals);
   const lowest = offers[totals.indexOf(low)];
@@ -30,12 +43,13 @@ export function Comparison({ index, onSelect }: Selection) {
       <div className="compare-title">
         <div>
           <small>{t("Interaktiivinen esimerkki", "Interactive example")}</small>
-          <h2>
+          <h2>{t("Sama osa, kolme hintaa", "One part, three prices")}</h2>
+          <p>
             {t(
-              "Vertaile valmistajien tarjouksia",
-              "Compare manufacturer quotes",
+              "Vaihda osaa tai eräkokoa ja katso, milloin edullisin valmistaja vaihtuu.",
+              "Change the part or order size to see when the lowest quote changes.",
             )}
-          </h2>
+          </p>
         </div>
         <div
           className="choices"
@@ -208,6 +222,14 @@ export function Comparison({ index, onSelect }: Selection) {
               "Includes setup fees. Excludes freight, duties and taxes.",
             )}
           </div>
+          <a
+            href="#arvio"
+            className="button sample-cta"
+            onClick={prepareSample}
+          >
+            {t("Pyydä arvio omasta osasta", "Get my part assessed")}
+            <ArrowRight />
+          </a>
         </aside>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { t } from "./locale";
+import { t, locale } from "./locale";
 
 export const products = [
   {
@@ -38,7 +38,12 @@ export const products = [
   },
 ];
 export type Selection = { index: number; onSelect: (i: number) => void };
-export function ProductView({ index, onSelect }: Selection) {
+export function ProductView({
+  index,
+  onSelect,
+  spread,
+  count,
+}: Selection & { spread: number; count: number }) {
   const part = products[index];
   const touchStart = useRef<number | null>(null);
   const move = (delta: number) =>
@@ -94,7 +99,7 @@ export function ProductView({ index, onSelect }: Selection) {
           aria-hidden="true"
           className="leader"
         >
-          <path d="M211 141 144 74H38M386 339l62 62h119" />
+          <path d="M211 141 144 74H38M386 339l40 40h45" />
           {[
             [211, 141],
             [386, 339],
@@ -106,7 +111,21 @@ export function ProductView({ index, onSelect }: Selection) {
           ))}
         </svg>
         <span className="spec a">CS – 00{index + 1}</span>
-        <span className="spec b">{part.grade}</span>
+        <a className="float" href="#vertailu">
+          <span>{t("Esimerkin hintaero", "Sample price gap")}</span>
+          <strong>
+            {spread.toLocaleString(locale, {
+              style: "currency",
+              currency: "EUR",
+              maximumFractionDigits: 0,
+            })}
+            <ArrowRight />
+          </strong>
+          <span>
+            {count.toLocaleString(locale)}
+            {t(" kpl", " units")} · {part.grade}
+          </span>
+        </a>
       </div>
       <div className="carousel">
         <button
