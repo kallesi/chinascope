@@ -1,8 +1,10 @@
 import { t, english } from "./locale";
+import { ProductView } from "./Products";
 import { Comparison } from "./Comparison";
 import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ChartNoAxesColumn,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -18,6 +20,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/geist";
 import "./style.css";
+import "./industrial.css";
 const email = "kalle.t.sipila@outlook.com";
 function Brand() {
   return (
@@ -34,9 +37,16 @@ function Header() {
       <div
         className="wrap bar"
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        }}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) setOpen(false);
+        }}
       >
         <Brand />
-        <nav className={open ? "show" : ""} onClick={() => setOpen(false)}>
+        <nav className={open ? "show" : ""}>
+          <a href="#vertailu">{t("Vertailu", "Compare")}</a>
           <a href="#palvelut">{t("Palvelut", "Services")}</a>
           <a href="#prosessi">{t("Näin se toimii", "How it works")}</a>
           <a href="#tiimi">{t("Tiimi", "Team")}</a>
@@ -66,7 +76,7 @@ function Header() {
             EN
           </a>
         </div>
-        <a className="button dark" href="#arvio" onClick={() => setOpen(false)}>
+        <a className="button dark" href="#arvio">
           {t("Ota yhteyttä", "Contact us")} <ArrowUpRight />
         </a>
         <button
@@ -347,6 +357,7 @@ function Request() {
   );
 }
 function App() {
+  const [index, onSelect] = useState(0);
   return (
     <>
       <Header />
@@ -368,26 +379,28 @@ function App() {
               </h1>
               <p>
                 {t(
-                  "Löydä valmistajat Kiinasta ja vertaile tarjouksia samoilla ehdoilla. Kiinalainen tiimimme hoitaa keskustelut ja hintaneuvottelut puolestasi.",
-                  "Find manufacturers in China and compare quotes on equal terms. Our Chinese team handles supplier discussions and negotiates prices on your behalf.",
+                  "Kiinalainen tiimimme etsii valmistajat ja neuvottelee hinnat puolestasi. Saat tarjoukset suomeksi ja näet, mistä hintaerot syntyvät.",
+                  "Our Chinese team finds manufacturers and negotiates directly with factories. Compare quotes in English and see exactly what drives the price difference.",
                 )}
               </p>
               <div className="actions">
                 <AssessmentLink />
-                <a className="button outline" href="#prosessi">
-                  {t("Näin se toimii", "How it works")} <ArrowRight />
+                <a className="button outline" href="#vertailu">
+                  <ChartNoAxesColumn /> {t("Vertaa hintoja", "Compare quotes")}
                 </a>
               </div>
               <div className="hint">
                 <Check />
-                {t("Ei sitoumuksia", "No commitment")} <b />{" "}
+                {t("Ei sitoumuksia", "No commitment")}
+                <Check />
                 {t("Palvelu suomeksi", "Support in English")}
               </div>
             </div>
-            <Comparison />
+            <ProductView index={index} onSelect={onSelect} />
           </div>
         </div>
-        <section className="wrap" id="palvelut">
+        <Comparison index={index} onSelect={onSelect} />
+        <section className="wrap ruled" id="palvelut">
           <small>{t("Palvelut", "Services")}</small>
           <h2>
             {t(
@@ -407,7 +420,7 @@ function App() {
             ))}
           </div>
         </section>
-        <section className="wrap split ruled" id="prosessi">
+        <section className="wrap split" id="prosessi">
           <div>
             <small>{t("Näin se toimii", "How it works")}</small>
             <h2>{t("Tarpeesta tarjoukseen", "From enquiry to quote")}</h2>
