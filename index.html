@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hankinta | Valmistajahaku Kiinasta suomalaisille yrityksille</title>
+<meta name="description" content="Kerro hankintatarpeesi suomeksi. Kalle Sipilä etsii valmistajaehdokkaita Kiinasta, hoitaa viestinnän kiinaksi ja vertailee tarjoukset. Pyydä maksuton alkuarvio.">
+<link rel="icon" href="logo.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112b54;--blue:#1748b5;--paper:#f8f6ed;--line:#c8ccca}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Arial,sans-serif}
+.wrap{width:min(88%,1280px);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+header,nav,.logo,.btn,footer,.actions{display:flex;align-items:center;gap:28px}
+header,footer{justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--line)}
+.logo{gap:9px;font-size:28px;letter-spacing:-1.6px;font-weight:750}
+header a,.btn{text-decoration:none}
+nav{font-size:15px;font-weight:600;gap:34px}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;justify-content:center;gap:20px;border:0;border-radius:8px;background:var(--blue);color:white;padding:16px 23px;font:600 16px Arial;cursor:pointer}
+.btn:hover{background:#0b307c}
+.btn:after{content:'↗';font-weight:400;font-size:21px;line-height:1}
+header .btn{font-size:15px;padding:13px 18px}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(54px,6.6vw,104px) 0}
+.hero img{width:109%;margin-left:-1%;mix-blend-mode:multiply;background:white}
+.hero img{mix-blend-mode:normal}
+.tag{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:1.55px;font:bold 12px/1.5 monospace;color:var(--blue)}
+.tag:before{content:'';width:30px;height:2px;background:#ed532c}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(52px,5.75vw,86px);line-height:1.02;letter-spacing:-.061em;margin:24px 0}
+em{color:var(--blue);font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;font-size:1.11em}
+.hero p{max-width:455px;font-size:clamp(17px,1.4vw,20px);color:#354862;margin:0 6% 32px 0}
+.actions{gap:22px;flex-wrap:wrap}
+.actions a:not(.btn){font-size:15px;font-weight:bold}
+section{padding:68px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,3.3vw,54px);line-height:1.1;letter-spacing:-.05em}
+h3{font-size:23px;letter-spacing:-.04em;line-height:1.25;margin:14px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:42px}
+article{border-top:2px solid var(--blue);padding-top:18px}
+article span{font: bold 15px monospace;color:var(--blue)}
+article p,.about p{color:#42526a}
+.split{display:grid;grid-template-columns:40% 53%;justify-content:space-between;align-items:start}
+.split p{margin:18px 0}
+.band{background:#122f64;color:white}
+.band section{border:0}
+.band p{color:#dbe5fa}
+.band .tag{color:white;margin-bottom:20px}
+form{display:grid;gap:18px}
+label{font-weight:bold;font-size:15px}
+input,textarea{display:block;width:100%;margin-top:7px;border-radius:6px;padding:14px;font:16px/1.45 Arial;border:none;color:var(--ink);background:var(--paper)}
+textarea{resize:vertical;min-height:110px}
+button,input,textarea,a{outline-offset:4px}
+.band .btn{background:var(--paper);color:var(--ink)}
+.band .btn:hover{background:#dce7ff}
+.copy{background:none;color:white;text-decoration:underline;border:none;font:16px Arial;cursor:pointer;text-underline-offset:4px}
+small,.band small{display:block;font-size:14px;color:#dbe5fa}
+[hidden]{display:none}
+details{border-bottom:1px solid var(--line);padding:17px 0}
+summary{font-weight:bold;cursor:pointer}
+details:first-child{padding-top:0}
+footer{font-size:15px;border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}
+@media(max-width:900px){nav{display:none}.actions{gap:15px}.hero img{width:106%}.hero h1{font-size:5.9vw}.btn{font-size:15px;padding:15px}.split{grid-template-columns:42% 52%}}
+@media(max-width:700px){header{padding:17px 0;gap:6px}.logo{font-size:22px;gap:5px}.logo img{width:30px}header .btn{font-size:13px;padding:12px;gap:7px}.hero,.steps,.split{display:block}.hero{padding:42px 0 22px}.hero h1{font-size:clamp(42px,11vw,68px);margin:18px 0}.hero p{margin:0 0 22px}.hero img{width:108%;margin:16px -4% 0}.actions a:not(.btn){font-size:14px}.tag{font-size:11px}.actions{gap:14px}.btn{gap:10px}section{padding:44px 0}article{margin-top:24px}.steps{margin-top:28px}.split>div+div,form{margin-top:30px}footer{gap:10px}.split h2{margin-bottom:26px}}
+</style>
+<header class="wrap"><a class="logo" href="#"><img src="logo.svg" width="39" alt="">Hankinta</a><nav><a href="#palvelu">Näin se toimii</a><a href="#kalle">Kuka auttaa?</a><a href="#ukk">Usein kysyttyä</a></nav><a class="btn" href="#arvio">Pyydä arvio</a></header>
+<main>
+<div class="hero wrap">
+<div><div class="tag">Suomesta Kiinaan</div>
+<h1>Löydä valmistaja<br><em>Kiinasta.</em></h1>
+<p>Kerro suomeksi, mitä tarvitset. Etsin sopivat valmistajat, neuvottelen kiinaksi ja kokoan tarjoukset vertailuun suomeksi.</p>
+<div class="actions"><a class="btn" href="#arvio">Pyydä maksuton arvio</a><a href="#palvelu">Näin se toimii ↓</a></div>
+</div>
+<img src="meri.webp" width="1440" height="1200" style="height:auto" alt="Konttilaiva lähtee satamasta auringon noustessa.">
+</div>
+<section class="wrap" id="palvelu"><h2>Tuoteideasta tarjousvertailuun</h2>
+<div class="steps">
+<article><span>01 / Alkuarvio</span><h3>Kerro hankintatarpeesi</h3><p>Tuotteen kuvaus ja arvio määrästä riittävät alkuun. Saat maksutta arvion siitä, miten haku kannattaa tehdä, ja hinnan työlleni.</p></article>
+<article><span>02 / Valmistajahaku</span><h3>Hoidan keskustelut kiinaksi</h3><p>Kun hyväksyt tarjoukseni, etsin ehdokkaita ja selvitän, kuka pystyy valmistamaan tuotteesi. Kysyn myös näytteistä ja vähimmäiseristä.</p></article>
+<article><span>03 / Vertailu</span><h3>Sinä valitset toimittajan</h3><p>Kokoan saamani tarjoukset suomeksi. Näet hinnat, toimitusajat, maksuehdot ja avoimet kysymykset rinnakkain.</p></article>
+</div></section>
+<section class="wrap split about" id="kalle"><div><div class="tag">Yhteyshenkilösi</div><h2 style="margin-top:14px">Kalle Sipilä</h2></div><div>Olen kasvanut Hongkongissa ja asun nykyään Amsterdamissa. Puhun suomea, mandariinikiinaa, kantoninkiinaa ja englantia.<p>Kun valmistaja ilmoittaa hinnan, selvitän myös, mitä siihen sisältyy. Esimerkiksi muotti, pakkaus ja kuljetus voivat muuttaa edullisimmalta näyttävän tarjouksen hintaa.</p><a href="https://www.linkedin.com/in/kallesipila/">Tutustu LinkedInissä ↗</a></div></section>
+<div class="band"><section class="wrap split" id="arvio"><div><div class="tag">Maksuton alkuarvio</div><h2>Mitä haluat hankkia?</h2><p>Vastaan sähköpostitse. Sovimme työn laajuuden ja hinnan ennen aloitusta. Arviopyyntö ei sido sinua mihinkään.</p><a href="mailto:kalle.t.sipila@outlook.com">kalle.t.sipila@outlook.com</a></div>
+<form id="request"><label>Tuote ja tärkeimmät vaatimukset<textarea id="product" required maxlength="380" placeholder="Esim. ruskea postituslaatikko omalla logolla, 30 × 20 × 10 cm"></textarea></label>
+<label>Arvioitu tilausmäärä<input required id="amount" maxlength="60" placeholder="Esim. 2 000 kpl / erä tai vielä avoin"></label>
+<label>Toimituspaikka ja aikataulu (valinnainen)<input id="delivery" maxlength="90" placeholder="Esim. Tampereelle syyskuussa"></label>
+<small>Voit lisätä kuvan tai tuotelinkin sähköpostiin. Jätä luottamukselliset tiedot pois alkuarviosta.</small>
+<div class="actions"><button class="btn">Avaa sähköpostiluonnos</button><button type="submit" class="copy" value="copy">Kopioi pyyntö</button></div>
+<small>Tiedot pysyvät selaimessasi. Lähetä viesti itse sähköpostistasi.</small>
+<div id="result" hidden><div role="status" id="notice"></div><textarea readonly id="draft" aria-label="Arviopyyntö" rows="8"></textarea></div></form></section></div>
+<section class="wrap split" id="ukk"><h2>Usein kysyttyä</h2><div>
+<details><summary>Mitä palvelu maksaa?</summary><p>Alkuarvio on ilmainen. Hinnoittelen haun erikseen tuotteen, teknisten vaatimusten ja tarvittavan yhteydenpidon perusteella. Maksullinen työ alkaa vasta, kun hyväksyt kirjallisen tarjouksen.</p></details>
+<details><summary>Millaisia tuotteita voin etsiä?</summary><p>Autan suomalaisia yrityksiä esimerkiksi pakkausten, metalliosien ja muovikomponenttien hankinnassa. Voit pyytää arviota myös nykyisen toimittajasi vaihtoehdoista.</p></details>
+<details><summary>Voinko saada apua vain viestintään?</summary><p>Kyllä. Kerro, mistä asiasta tarvitset apua. Voin esimerkiksi tarkentaa kiinankielisen tarjouksen ehtoja valmistajan kanssa.</p></details>
+<details><summary>Kuka vastaa tilauksesta ja maahantuonnista?</summary><p>Teet kaupan suoraan toimittajan kanssa. Ostajana vastaat toimittajan valinnasta, laadun varmistamisesta, maahantuonnista ja tuotteeseen soveltuvista vaatimuksista. Valmistajahaku ei sisällä tehdastarkastusta eikä takaa tarjousten määrää.</p></details>
+</div></section></main>
+<footer class="wrap"><b>Hankinta · Kalle Sipilä</b><a href="mailto:kalle.t.sipila@outlook.com">kalle.t.sipila@outlook.com</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const address='kalle.t.sipila@outlook.com';
+el('request').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const [item,qty,place]=['product','amount','delivery'].map(id=>el(id).value.trim());
+ if(!item||!qty){el(!item?'product':'amount').focus();return}
+ const body=['Hei Kalle,','','Pyytäisin maksutonta alkuarviota.','','Tuote: '+item,'Määrä: '+qty,place?'Toimitus: '+place:'','','Ystävällisin terveisin'].join('\n');
+ el('result').hidden=false;el('draft').value=body;
+ if(e.submitter?.value==='copy'){
+ try{await navigator.clipboard.writeText(body);el('notice').textContent='Pyyntö kopioitu. Liitä se viestiin ja lähetä osoitteeseen '+address+'.'}
+ catch{el('draft').select();el('notice').textContent='Kopioi teksti alta ja lähetä osoitteeseen '+address+'.'}
+ }else{
+ el('notice').textContent='Jos sähköposti ei avaudu, kopioi pyyntö alta ja lähetä osoitteeseen '+address+'.';
+ location.href='mailto:'+address+'?subject=Hankinta%20%E2%80%93%20arviopyynt%C3%B6&body='+encodeURIComponent(body);
+ }
+});
+</script></html>
