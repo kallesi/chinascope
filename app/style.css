@@ -471,6 +471,8 @@ article {
   aspect-ratio: 1;
   right: 0;
   top: 10%;
+}
+.globe > img {
   border-radius: 50%;
   background: radial-gradient(circle at 30% 20%, white, #f3f8ff 55%, #c9dafb);
   box-shadow: inset 0 0 22px #3870bd30;
@@ -761,8 +763,9 @@ details p {
     padding: 3px 6px;
   }
   .fi {
-    right: 73%;
-    top: 17%;
+    right: auto;
+    left: 8%;
+    top: 7%;
   }
 }
 @media (max-width: 370px) {
