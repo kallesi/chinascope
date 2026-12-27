@@ -85,8 +85,8 @@ export function Negotiation() {
         </h2>
         <p>
           {t(
-            "Valitsemme kanssasi tärkeimmät kysymykset ja selvitämme vastaukset suoraan valmistajilta kiinaksi.",
-            "Our team puts your questions directly to manufacturers in Chinese and explains the answers in English.",
+            "Kiinalainen tiimimme tietää, mitä tehtaalta kannattaa kysyä ennen tilausta. Katso, miten selvitämme näytteiden ehdot, aloitusmaksut ja noutotiedot kiinaksi.",
+            "See how our Chinese team follows up with factories about sample quality, setup fees and shipping details before you place an order.",
           )}
         </p>
         <div

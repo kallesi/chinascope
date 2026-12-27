@@ -251,8 +251,8 @@ function Request({ sample }: { sample: Brief | null }) {
                 "What manufacturers need to quote",
               ),
               t(
-                "Miten etenisimme haussa ja neuvotteluissa?",
-                "How we’d approach sourcing and negotiation",
+                "Mistä kiinalainen tiimimme aloittaisi haun?",
+                "Where our Chinese team would start the supplier search",
               ),
               t("Mitä työmme maksaisi?", "A written price for our work"),
             ].map((x) => (
@@ -423,8 +423,8 @@ function App() {
               <div className="badge">
                 <i />
                 {t(
-                  "Hankinnat Kiinasta suomalaisille yrityksille",
-                  "China sourcing for Finnish businesses",
+                  "Kiinalainen tiimi, palvelu suomeksi",
+                  "Chinese sourcing team for Finnish buyers",
                 )}
               </div>
               <h1>
@@ -434,8 +434,8 @@ function App() {
               </h1>
               <p>
                 {t(
-                  "Etsimme valmistajat Kiinasta ja neuvottelemme suoraan tehtaiden kanssa. Saat hinnat, toimitusajat ja maksuehdot rinnakkain suomeksi.",
-                  "Our Chinese team finds manufacturers and negotiates directly with factories. See prices, lead times and payment terms side by side in English.",
+                  "Kiinalainen tiimimme etsii verkostostaan osallesi sopivat valmistajat ja neuvottelee suoraan tehtaiden kanssa. Saat hinnat ja ehdot rinnakkain suomeksi.",
+                  "Our Chinese team draws on its supplier network to find factories that can make your part. We negotiate in Chinese and compare prices and terms in English.",
                 )}
               </p>
               <div className="actions">
@@ -510,20 +510,20 @@ function App() {
         </section>
         <section className="wrap split ruled team" id="tiimi">
           <div>
-            <small>{t("Tiimimme", "Our team")}</small>
+            <small>{t("Kiinalainen tiimimme", "Our Chinese team")}</small>
             <h2>
-              {t("Yhteys suoraan tehtaille", "Direct contact with factories")}
+              {t("Toimittajaverkostomme Kiinassa", "How we use our supplier network")}
             </h2>
             <p>
               {t(
-                "Tiimillämme on laaja kokemus yhteistyöstä kiinalaisten toimittajien kanssa. Käymme tekniset vaatimukset ja kaupalliset ehdot läpi valmistajien kanssa kiinaksi.",
-                "Our team has extensive experience working with Chinese suppliers. We discuss technical requirements and commercial terms directly with manufacturers in Chinese.",
+                "Kiinalaisella tiimillämme on laaja kokemus yhteistyöstä paikallisten valmistajien kanssa. Kun etsit esimerkiksi CNC-koneistajaa, kysymme verkostomme tehtailta, mitä materiaaleja ne työstävät ja mihin toleransseihin ne yltävät.",
+                "Our Chinese team has extensive experience working with local manufacturers. For a CNC part, we ask factories in our network which materials they machine, what tolerances they can hold and how they measure a sample.",
               )}
             </p>
             <p>
               {t(
-                "Saat sovitut ehdot suomeksi. Voimme myös välittää tehtaan pakkaustiedot ja noutoajat huolitsijallesi.",
-                "We summarise the agreed terms in English. We can also coordinate packing details and pickup dates with your freight forwarder.",
+                "Neuvottelemme kiinaksi näytteistä, vähimmäiseristä ja maksuehdoista. Saat sovitut ehdot suomeksi. Voimme myös välittää pakkaustiedot ja noutoajat huolitsijallesi.",
+                "We negotiate sample costs, minimum orders and payment terms in Chinese. You get the agreed terms in English. We can also confirm packing details and pickup dates with your freight forwarder.",
               )}
             </p>
             <a className="contact" href="#arvio">
