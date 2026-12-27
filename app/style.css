@@ -791,3 +791,61 @@ details p {
     font-size: 9.6vw;
   }
 }
+.switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: #f4f6fa;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.switch a {
+  padding: 5px 9px;
+  border-radius: 6px;
+  line-height: 20px;
+}
+.switch [aria-current],
+.switch a:hover {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 3px #16224b21;
+}
+@media (min-width: 881px) {
+  nav {
+    margin: auto;
+  }
+  .switch {
+    margin-right: 16px;
+  }
+}
+@media (max-width: 880px) {
+  .switch {
+    margin-left: auto;
+  }
+  .dark {
+    margin-left: 0;
+  }
+}
+@media (max-width: 440px) {
+  header .bar {
+    width: 93%;
+    gap: 7px;
+  }
+  .switch a {
+    padding: 4px 7px;
+  }
+  .dark svg {
+    display: none;
+  }
+  .dark {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .dark {
+    display: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { t, english } from "./locale";
 import { Comparison } from "./Comparison";
 import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -36,18 +37,42 @@ function Header() {
       >
         <Brand />
         <nav className={open ? "show" : ""} onClick={() => setOpen(false)}>
-          <a href="#palvelut">Palvelut</a>
-          <a href="#prosessi">Näin se toimii</a>
-          <a href="#tiimi">Tiimi</a>
-          <a href="#ukk">Usein kysyttyä</a>
+          <a href="#palvelut">{t("Palvelut", "Services")}</a>
+          <a href="#prosessi">{t("Näin se toimii", "How it works")}</a>
+          <a href="#tiimi">{t("Tiimi", "Team")}</a>
+          <a href="#ukk">{t("Usein kysyttyä", "FAQ")}</a>
         </nav>
+        <div
+          className="switch"
+          role="group"
+          aria-label={t("Kieli", "Language")}
+        >
+          <a
+            href="./"
+            lang="fi"
+            hrefLang="fi"
+            aria-label="Suomi"
+            aria-current={!english ? "page" : undefined}
+          >
+            FI
+          </a>
+          <a
+            href="./en.html"
+            lang="en"
+            hrefLang="en"
+            aria-label="English"
+            aria-current={english ? "page" : undefined}
+          >
+            EN
+          </a>
+        </div>
         <a className="button dark" href="#arvio" onClick={() => setOpen(false)}>
-          Ota yhteyttä <ArrowUpRight />
+          {t("Ota yhteyttä", "Contact us")} <ArrowUpRight />
         </a>
         <button
           className="toggle"
           aria-expanded={open}
-          aria-label="Valikko"
+          aria-label={t("Valikko", "Menu")}
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
@@ -114,25 +139,34 @@ function Globe() {
 function AssessmentLink() {
   return (
     <a className="button" href="#arvio">
-      Pyydä maksuton arvio <ArrowRight />
+      {t("Pyydä maksuton arvio", "Get a free assessment")} <ArrowRight />
     </a>
   );
 }
 const services = [
   [
     Factory,
-    "Valmistajahaku",
-    "Kartoitamme valmistajat kiinankielisistä lähteistä ja selvitämme tuotantokyvyn, vähimmäiserät ja näytekäytännöt.",
+    t("Valmistajahaku", "Supplier search"),
+    t(
+      "Kartoitamme valmistajat kiinankielisistä lähteistä ja selvitämme tuotantokyvyn, vähimmäiserät ja näytekäytännöt.",
+      "We search Chinese-language sources for manufacturers and check production capacity, minimum orders and sample terms.",
+    ),
   ],
   [
     Languages,
-    "Neuvottelut kiinaksi",
-    "Kiinalainen tiimimme keskustelee tehtaiden kanssa ja neuvottelee hinnoista, maksuehdoista ja toimitusajoista.",
+    t("Neuvottelut kiinaksi", "Negotiation in Chinese"),
+    t(
+      "Kiinalainen tiimimme keskustelee tehtaiden kanssa ja neuvottelee hinnoista, maksuehdoista ja toimitusajoista.",
+      "Our Chinese team speaks directly with factories to negotiate prices, payment terms and lead times.",
+    ),
   ],
   [
     FileChartColumn,
-    "Tarjousten analyysi",
-    "Erittelemme yksikköhinnat, aloitusmaksut ja toimitusehdot. Näet, miten eräkoko vaikuttaa kokonaiskustannuksiin.",
+    t("Tarjousten analyysi", "Quote analysis"),
+    t(
+      "Erittelemme yksikköhinnat, aloitusmaksut ja toimitusehdot. Näet, miten eräkoko vaikuttaa kokonaiskustannuksiin.",
+      "We break down unit prices, setup fees and delivery terms so you can see how order size affects your total cost.",
+    ),
   ],
 ] as const;
 function Request() {
@@ -146,13 +180,16 @@ function Request() {
       (values.get(k)?.toString() ?? "").trim(),
     );
     const text = [
-      "Hei ChinaScope,",
+      t("Hei ChinaScope,", "Hello ChinaScope,"),
       "",
-      "Pyytäisin maksutonta alkuarviota.",
+      t(
+        "Pyytäisin maksutonta alkuarviota.",
+        "I'd like a free initial assessment.",
+      ),
       "",
-      "Tuote: " + item,
-      "Määrä: " + qty,
-      place && "Toimitus: " + place,
+      t("Tuote: ", "Product: ") + item,
+      t("Määrä: ", "Quantity: ") + qty,
+      place && t("Toimitus: ", "Delivery: ") + place,
     ]
       .join("\n")
       .trim();
@@ -162,22 +199,32 @@ function Request() {
     try {
       await navigator.clipboard.writeText(body);
       setStatus(
-        "Kopioitu. Liitä teksti sähköpostiin ja lähetä se tiimillemme.",
+        t(
+          "Kopioitu. Liitä teksti sähköpostiin ja lähetä se tiimillemme.",
+          "Copied. Paste the text into an email and send it to our team.",
+        ),
       );
     } catch {
       draft.current?.select();
-      setStatus("Kopioi valittu teksti sähköpostiisi.");
+      setStatus(
+        t(
+          "Kopioi valittu teksti sähköpostiisi.",
+          "Copy the selected text into your email.",
+        ),
+      );
     }
   }
   return (
     <section className="light" id="arvio">
       <div className="wrap split">
         <div>
-          <small>Maksuton alkuarvio</small>
-          <h2>Mitä haluat hankkia?</h2>
+          <small>{t("Maksuton alkuarvio", "Free assessment")}</small>
+          <h2>{t("Mitä haluat hankkia?", "What do you need to source?")}</h2>
           <p>
-            Kuvaile tuotetta lyhyesti. Saat tiimiltämme sähköpostitse
-            etenemisehdotuksen ja hinnan.
+            {t(
+              "Kuvaile tuotetta lyhyesti. Saat tiimiltämme sähköpostitse etenemisehdotuksen ja hinnan.",
+              "Briefly describe your product. Our team will email you a proposed approach and a quote for our work.",
+            )}
           </p>
           <a className="contact" href={"mailto:" + email}>
             <Mail />
@@ -187,54 +234,73 @@ function Request() {
         <form onSubmit={prepare}>
           <div hidden={!!body}>
             <label>
-              Tuote ja vaatimukset
+              {t("Tuote ja vaatimukset", "Product and specifications")}
               <textarea
                 name="product"
                 required
                 onChange={(e) =>
                   e.target.setCustomValidity(
-                    e.target.value.trim() ? "" : "Kuvaile tuotetta.",
+                    e.target.value.trim()
+                      ? ""
+                      : t("Kuvaile tuotetta.", "Please describe the product."),
                   )
                 }
                 maxLength={380}
-                placeholder="Esim. anodisoitu CNC-koneistettu alumiiniosa, 6061-T6"
+                placeholder={t(
+                  "Esim. anodisoitu CNC-koneistettu alumiiniosa, 6061-T6",
+                  "e.g. CNC-machined part in anodised 6061-T6 aluminium",
+                )}
               />
             </label>
             <label>
-              Arvioitu tilausmäärä
+              {t("Arvioitu tilausmäärä", "Estimated order quantity")}
               <input
                 name="amount"
                 required
                 pattern=".*\S.*"
                 maxLength={60}
-                placeholder="Esim. 2 000 kpl tai vielä avoin"
+                placeholder={t(
+                  "Esim. 2 000 kpl tai vielä avoin",
+                  "e.g. 2,000 units or undecided",
+                )}
               />
             </label>
             <label>
-              Toimituspaikka ja aikataulu <span>(valinnainen)</span>
+              {t(
+                "Toimituspaikka ja aikataulu",
+                "Delivery destination and timing",
+              )}{" "}
+              <span>{t("(valinnainen)", "(optional)")}</span>
               <input
                 name="delivery"
                 maxLength={90}
-                placeholder="Esim. Tampereelle syyskuussa"
+                placeholder={t(
+                  "Esim. Tampereelle syyskuussa",
+                  "e.g. Tampere in September",
+                )}
               />
             </label>
             <button className="button">
-              Esikatsele pyyntöä <ArrowRight />
+              {t("Esikatsele pyyntöä", "Preview request")} <ArrowRight />
             </button>
             <p className="note">
-              Lähetät pyynnön itse sähköpostilla. Älä lisää luottamuksellisia
-              tietoja.
+              {t(
+                "Lähetät pyynnön itse sähköpostilla. Älä lisää luottamuksellisia tietoja.",
+                "You’ll send the request yourself by email. Please leave out confidential information.",
+              )}
             </p>
           </div>
           {body && (
             <div>
               <label>
-                Viestisi tiimillemme
+                {t("Viestisi tiimillemme", "Your message to our team")}
                 <textarea ref={draft} className="draft" readOnly value={body} />
               </label>
               <p className="note">
-                Pyyntöä ei ole vielä lähetetty. Avaa luonnos tai kopioi teksti
-                omaan sähköpostiisi. Voit liittää kuvan mukaan.
+                {t(
+                  "Pyyntöä ei ole vielä lähetetty. Avaa luonnos tai kopioi teksti omaan sähköpostiisi. Voit liittää kuvan mukaan.",
+                  "Your request hasn’t been sent yet. Open the draft or copy it into your email. You can attach a photo before sending.",
+                )}
               </p>
               <div className="actions">
                 <a
@@ -242,15 +308,22 @@ function Request() {
                   href={
                     "mailto:" +
                     email +
-                    "?subject=ChinaScope%20%E2%80%93%20arviopyynt%C3%B6&body=" +
+                    "?subject=" +
+                    encodeURIComponent(
+                      t(
+                        "ChinaScope – arviopyyntö",
+                        "ChinaScope – assessment request",
+                      ),
+                    ) +
+                    "&body=" +
                     encodeURIComponent(body)
                   }
                 >
-                  Avaa sähköposti <ArrowUpRight />
+                  {t("Avaa sähköposti", "Open email")} <ArrowUpRight />
                 </a>
                 <button type="button" className="button outline" onClick={copy}>
                   <Copy />
-                  Kopioi
+                  {t("Kopioi", "Copy")}
                 </button>
               </div>
               <p className="note" role="status">
@@ -264,7 +337,7 @@ function Request() {
                   setStatus("");
                 }}
               >
-                Muokkaa pyyntöä
+                {t("Muokkaa pyyntöä", "Edit request")}
               </button>
             </div>
           )}
@@ -283,35 +356,45 @@ function App() {
             <div className="intro">
               <div className="badge">
                 <i />
-                Hankinnat Kiinasta suomalaisille yrityksille
+                {t(
+                  "Hankinnat Kiinasta suomalaisille yrityksille",
+                  "China sourcing for Finnish businesses",
+                )}
               </div>
               <h1>
-                Hanki Kiinasta
+                {t("Hanki Kiinasta", "Source from China")}
                 <br />
-                <span>paremmin ehdoin.</span>
+                <span>{t("paremmin ehdoin.", "on better terms.")}</span>
               </h1>
               <p>
-                Löydä valmistajat Kiinasta ja vertaile tarjouksia samoilla
-                ehdoilla. Kiinalainen tiimimme hoitaa keskustelut ja
-                hintaneuvottelut puolestasi.
+                {t(
+                  "Löydä valmistajat Kiinasta ja vertaile tarjouksia samoilla ehdoilla. Kiinalainen tiimimme hoitaa keskustelut ja hintaneuvottelut puolestasi.",
+                  "Find manufacturers in China and compare quotes on equal terms. Our Chinese team handles supplier discussions and negotiates prices on your behalf.",
+                )}
               </p>
               <div className="actions">
                 <AssessmentLink />
                 <a className="button outline" href="#prosessi">
-                  Näin se toimii <ArrowRight />
+                  {t("Näin se toimii", "How it works")} <ArrowRight />
                 </a>
               </div>
               <div className="hint">
                 <Check />
-                Ei sitoumuksia <b /> Palvelu suomeksi
+                {t("Ei sitoumuksia", "No commitment")} <b />{" "}
+                {t("Palvelu suomeksi", "Support in English")}
               </div>
             </div>
             <Comparison />
           </div>
         </div>
         <section className="wrap" id="palvelut">
-          <small>Palvelut</small>
-          <h2>Valmistajahausta tarjousvertailuun</h2>
+          <small>{t("Palvelut", "Services")}</small>
+          <h2>
+            {t(
+              "Valmistajahausta tarjousvertailuun",
+              "From supplier search to quote comparison",
+            )}
+          </h2>
           <div className="cards">
             {services.map(([Icon, title, desc]) => (
               <article key={title}>
@@ -326,23 +409,32 @@ function App() {
         </section>
         <section className="wrap split ruled" id="prosessi">
           <div>
-            <small>Näin se toimii</small>
-            <h2>Tarpeesta tarjoukseen</h2>
+            <small>{t("Näin se toimii", "How it works")}</small>
+            <h2>{t("Tarpeesta tarjoukseen", "From enquiry to quote")}</h2>
             <AssessmentLink />
           </div>
           <div>
             {[
               [
-                "Kerro hankintatarpeesi",
-                "Tuotteen kuvaus ja arvio määrästä riittävät alkuun. Myös nykyisen toimittajan viestiin saa apua.",
+                t("Kerro hankintatarpeesi", "Tell us what you need"),
+                t(
+                  "Tuotteen kuvaus ja arvio määrästä riittävät alkuun. Myös nykyisen toimittajan viestiin saa apua.",
+                  "Start with a product description and an estimated quantity. We can also help you respond to an existing supplier.",
+                ),
               ],
               [
-                "Hyväksy työn laajuus ja hinta",
-                "Saat maksuttoman alkuarvion ja kirjallisen tarjouksen työstä. Aloitamme vasta hyväksyntäsi jälkeen.",
+                t("Hyväksy työn laajuus ja hinta", "Approve the scope and fee"),
+                t(
+                  "Saat maksuttoman alkuarvion ja kirjallisen tarjouksen työstä. Aloitamme vasta hyväksyntäsi jälkeen.",
+                  "You’ll receive a free assessment and a written quote for our work. We start once you approve it.",
+                ),
               ],
               [
-                "Valitse, miten jatkat",
-                "Saat sovitun selvityksen suomeksi. Päätät itse, keneltä pyydät näytteen ja kenen kanssa teet kaupat.",
+                t("Valitse, miten jatkat", "Choose your next step"),
+                t(
+                  "Saat sovitun selvityksen suomeksi. Päätät itse, keneltä pyydät näytteen ja kenen kanssa teet kaupat.",
+                  "You’ll receive our findings in English. You decide which suppliers to ask for samples and where to place your order.",
+                ),
               ],
             ].map(([title, text], i) => (
               <div className="step" key={title}>
@@ -357,70 +449,88 @@ function App() {
         </section>
         <section className="wrap split ruled team" id="tiimi">
           <div>
-            <small>Tiimimme</small>
-            <h2>Yhteys suoraan tehtaille</h2>
+            <small>{t("Tiimimme", "Our team")}</small>
+            <h2>
+              {t("Yhteys suoraan tehtaille", "Direct contact with factories")}
+            </h2>
             <p>
-              Tiimillämme on laaja kokemus yhteistyöstä kiinalaisten
-              toimittajien kanssa. Käymme tekniset vaatimukset ja kaupalliset
-              ehdot läpi valmistajien kanssa kiinaksi.
+              {t(
+                "Tiimillämme on laaja kokemus yhteistyöstä kiinalaisten toimittajien kanssa. Käymme tekniset vaatimukset ja kaupalliset ehdot läpi valmistajien kanssa kiinaksi.",
+                "Our team has extensive experience working with Chinese suppliers. We discuss technical requirements and commercial terms directly with manufacturers in Chinese.",
+              )}
             </p>
             <p>
-              Saat suomeksi yhteenvedon siitä, mitä sovittiin ja mitkä
-              kysymykset ovat vielä auki.
+              {t(
+                "Saat suomeksi yhteenvedon siitä, mitä sovittiin ja mitkä kysymykset ovat vielä auki.",
+                "You get a summary in English of what was agreed and what still needs clarification.",
+              )}
             </p>
             <a className="contact" href="#arvio">
-              Kerro hankintatarpeestasi <ArrowRight />
+              {t("Kerro hankintatarpeestasi", "Tell us what you need")}{" "}
+              <ArrowRight />
             </a>
           </div>
           <Globe />
         </section>
         <Request />
         <section className="wrap split" id="ukk">
-          <h2>Usein kysyttyä</h2>
+          <h2>{t("Usein kysyttyä", "FAQ")}</h2>
           <div className="faq">
             <details>
               <summary>
-                Mitä palvelu maksaa?
+                {t("Mitä palvelu maksaa?", "How much does the service cost?")}
                 <Plus />
               </summary>
               <p>
-                Alkuarvio on ilmainen. Hinnoittelemme haun erikseen tuotteen,
-                teknisten vaatimusten ja tarvittavan yhteydenpidon perusteella.
-                Maksullinen työ alkaa vasta, kun hyväksyt kirjallisen
-                tarjouksen.
+                {t(
+                  "Alkuarvio on ilmainen. Hinnoittelemme haun erikseen tuotteen, teknisten vaatimusten ja tarvittavan yhteydenpidon perusteella. Maksullinen työ alkaa vasta, kun hyväksyt kirjallisen tarjouksen.",
+                  "The initial assessment is free. We quote each project based on the product, technical requirements and supplier discussions involved. Paid work starts only after you approve our written quote.",
+                )}
               </p>
             </details>
             <details>
               <summary>
-                Millaisia tuotteita voin etsiä?
+                {t(
+                  "Millaisia tuotteita voin etsiä?",
+                  "What products can you source?",
+                )}
                 <Plus />
               </summary>
               <p>
-                Autamme suomalaisia yrityksiä esimerkiksi pakkausten,
-                metalliosien ja muovikomponenttien hankinnassa. Voit pyytää
-                arviota myös nykyisen toimittajasi vaihtoehdoista.
+                {t(
+                  "Autamme suomalaisia yrityksiä esimerkiksi pakkausten, metalliosien ja muovikomponenttien hankinnassa. Voit pyytää arviota myös nykyisen toimittajasi vaihtoehdoista.",
+                  "We help Finnish businesses source products such as packaging, metal parts and plastic components. We can also look for alternatives to your current supplier.",
+                )}
               </p>
             </details>
             <details>
               <summary>
-                Voimmeko saada apua vain viestintään?
+                {t(
+                  "Voimmeko saada apua vain viestintään?",
+                  "Can you help with communication alone?",
+                )}
                 <Plus />
               </summary>
               <p>
-                Kyllä. Kerro, mistä asiasta tarvitset apua. Voimme esimerkiksi
-                tarkentaa kiinankielisen tarjouksen ehtoja valmistajan kanssa.
+                {t(
+                  "Kyllä. Kerro, mistä asiasta tarvitset apua. Voimme esimerkiksi tarkentaa kiinankielisen tarjouksen ehtoja valmistajan kanssa.",
+                  "Yes. Tell us where you need help. For example, we can clarify the terms of a Chinese-language quote directly with the manufacturer.",
+                )}
               </p>
             </details>
             <details>
               <summary>
-                Kuka vastaa tilauksesta ja maahantuonnista?
+                {t(
+                  "Kuka vastaa tilauksesta ja maahantuonnista?",
+                  "Who handles ordering and importing?",
+                )}
                 <Plus />
               </summary>
               <p>
-                Teet kaupan suoraan toimittajan kanssa. Ostajana vastaat
-                toimittajan valinnasta, laadun varmistamisesta, maahantuonnista
-                ja tuotteeseen soveltuvista vaatimuksista. Valmistajahaku ei
-                sisällä tehdastarkastusta eikä takaa tarjousten määrää.
+                {t(
+                  "Teet kaupan suoraan toimittajan kanssa. Ostajana vastaat toimittajan valinnasta, laadun varmistamisesta, maahantuonnista ja tuotteeseen soveltuvista vaatimuksista. Valmistajahaku ei sisällä tehdastarkastusta eikä takaa tarjousten määrää.",
+                  "You buy directly from the supplier. As the buyer, you’re responsible for supplier selection, quality checks, importing and product compliance. Our search excludes factory inspections and we can’t guarantee a specific number of quotes.",
+                )}
               </p>
             </details>
           </div>

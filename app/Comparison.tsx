@@ -1,3 +1,4 @@
+import { english, t, locale } from "./locale";
 import { useState } from "react";
 import {
   Cog,
@@ -12,7 +13,12 @@ const offers = [
   { city: "Dongguan", unit: 7.8, fee: 10600, days: 24 },
 ];
 const euros = (n: number) =>
-  n.toLocaleString("fi-FI", { maximumFractionDigits: 2 }) + " €";
+  n.toLocaleString(locale, {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
 export function Comparison() {
   const [count, setCount] = useState(10000);
   const [table, setTable] = useState(false);
@@ -23,7 +29,8 @@ export function Comparison() {
     <div className="panel" id="vertailu">
       <div className="panelhead">
         <ChartNoAxesColumn />
-        Tarjousvertailu<span>Esimerkkidata</span>
+        {t("Tarjousvertailu", "Quote comparison")}
+        <span>{t("Esimerkkidata", "Sample data")}</span>
       </div>
       <div className="panelbody">
         <div className="item">
@@ -31,17 +38,21 @@ export function Comparison() {
             <Cog />
           </div>
           <div>
-            CNC-koneistettu osa<sub>Alumiini 6061-T6 · Anodisoitu</sub>
+            {t("CNC-koneistettu osa", "CNC-machined part")}
+            <sub>
+              {t("Alumiini 6061-T6 · Anodisoitu", "Anodised 6061-T6 aluminium")}
+            </sub>
           </div>
           <div className="choose">
             <select
-              aria-label="Eräkoko"
+              aria-label={t("Eräkoko", "Order quantity")}
               value={count}
               onChange={(e) => setCount(Number(e.target.value))}
             >
               {[1000, 3000, 5000, 10000].map((n) => (
                 <option key={n} value={n}>
-                  {n.toLocaleString("fi-FI")} kpl
+                  {n.toLocaleString(locale)}
+                  {t(" kpl", " units")}
                 </option>
               ))}
             </select>
@@ -49,18 +60,18 @@ export function Comparison() {
           </div>
         </div>
         <div className="tools">
-          3 valmistajaa
+          {t("3 valmistajaa", "3 manufacturers")}
           <div>
             <button
               aria-pressed={!table}
-              aria-label="Kaavio"
+              aria-label={t("Kaavio", "Chart")}
               onClick={() => setTable(false)}
             >
               <ChartNoAxesColumn />
             </button>
             <button
               aria-pressed={table}
-              aria-label="Hintatiedot"
+              aria-label={t("Hintatiedot", "Price details")}
               onClick={() => setTable(true)}
             >
               <Table2 />
@@ -71,20 +82,24 @@ export function Comparison() {
           <table>
             <thead>
               <tr>
-                {["Kaupunki", "€/kpl", "Aloitus", "Tuotanto", "Yhteensä"].map(
-                  (s) => (
-                    <th key={s}>{s}</th>
-                  ),
-                )}
+                {(english
+                  ? ["City", "€/unit", "Setup", "Lead time", "Total"]
+                  : ["Kaupunki", "€/kpl", "Aloitus", "Tuotanto", "Yhteensä"]
+                ).map((s) => (
+                  <th key={s}>{s}</th>
+                ))}
               </tr>
             </thead>
             <tbody>
               {offers.map((o, i) => (
                 <tr key={o.city}>
                   <td>{o.city}</td>
-                  <td>{o.unit.toFixed(2).replace(".", ",")}</td>
+                  <td>{o.unit.toFixed(2).replace(".", t(",", "."))}</td>
                   <td>{euros(o.fee)}</td>
-                  <td>{o.days} pv</td>
+                  <td>
+                    {o.days}
+                    {t(" pv", " days")}
+                  </td>
                   <td>{euros(totals[i])}</td>
                 </tr>
               ))}
@@ -96,7 +111,10 @@ export function Comparison() {
               <div key={o.city} className={totals[i] === low ? "best" : ""}>
                 <div className="line">
                   {o.city}
-                  <span>{o.days} pv</span>
+                  <span>
+                    {o.days}
+                    {t(" pv", " days")}
+                  </span>
                   <strong>{euros(totals[i])}</strong>
                 </div>
                 <div className="track">
@@ -107,17 +125,20 @@ export function Comparison() {
           </div>
         )}
         <div className="delta" aria-live="polite">
-          <TrendingDown /> Hintaero{" "}
+          <TrendingDown /> {t("Hintaero", "Price gap")}{" "}
           <strong>
             {euros(high - low)} ·{" "}
-            {((1 - low / high) * 100).toLocaleString("fi-FI", {
+            {((1 - low / high) * 100).toLocaleString(locale, {
               maximumFractionDigits: 1,
-            })}{" "}
-            %
+            })}
+            {t(" %", "%")}
           </strong>
         </div>
         <div className="footnote">
-          Erähinta sisältää aloitusmaksun. Ei rahtia, tulleja tai veroja.
+          {t(
+            "Erähinta sisältää aloitusmaksun. Ei rahtia, tulleja tai veroja.",
+            "Includes setup fees. Excludes freight, duties and taxes.",
+          )}
         </div>
       </div>
     </div>
